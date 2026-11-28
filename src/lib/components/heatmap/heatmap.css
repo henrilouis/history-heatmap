@@ -12,7 +12,17 @@ table {
 }
 
 td {
+  --month-gap: 0.5rem;
+
   padding: 0.125rem;
+
+  &[data-month-gap="start"] {
+    padding-inline-start: calc(0.125rem + var(--month-gap));
+  }
+
+  &[data-month-gap="end"] {
+    padding-inline-end: calc(0.125rem + var(--month-gap));
+  }
 }
 
 .heatmap button {
