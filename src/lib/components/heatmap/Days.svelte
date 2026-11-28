@@ -21,8 +21,19 @@
       date: string;
       level: number;
       count: number;
+      monthGap?: "start" | "end";
     }[];
   };
+
+  // Months fit together like puzzle pieces: in a week that starts a new month,
+  // the old month's days keep a gap after them and the new month's days a gap
+  // before them, so every row has exactly one gap at the month boundary.
+  function monthGap(date: Temporal.PlainDate): "start" | "end" | undefined {
+    const monday = date.subtract({ days: date.dayOfWeek - 1 });
+    const sunday = monday.add({ days: 6 });
+    if (monday.day !== 1 && monday.month === sunday.month) return undefined;
+    return date.month === sunday.month ? "start" : "end";
+  }
 
   function organizeCalendar(historyByDay: HistoryByDay) {
     const sortedDates = Object.keys(historyByDay).toSorted();
@@ -52,7 +63,12 @@
       const level =
         maxCount === 0 ? 0 : Math.min(4, Math.ceil((count / maxCount) * 4));
 
-      weeks[rowIndex].days.push({ date: dateKey, level, count });
+      weeks[rowIndex].days.push({
+        date: dateKey,
+        level,
+        count,
+        monthGap: monthGap(date),
+      });
     });
 
     // Calculate month headers with colspan
@@ -119,7 +135,7 @@
           <tr>
             <th>{week.dayName}</th>
             {#each week.days as day, column}
-              <td>
+              <td data-month-gap={day.monthGap}>
                 <button
                   data-level={day.level}
                   data-date={day.date}

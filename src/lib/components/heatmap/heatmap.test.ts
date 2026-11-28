@@ -60,6 +60,54 @@ describe("calendar date rendering", () => {
   });
 });
 
+describe("month gaps", () => {
+  // Renders consecutive days and returns each date's month gap side.
+  function gapsFor(start: string, days: number) {
+    const first = Temporal.PlainDate.from(start);
+    const data = Object.fromEntries(
+      Array.from({ length: days }, (_, i) => [
+        first.add({ days: i }).toString(),
+        [historyVisit("visit")],
+      ]),
+    );
+    const { body } = render(Days, { props: { ...selection, data } });
+    return Object.fromEntries(
+      [
+        ...body.matchAll(/<td\b([^>]*)>\s*<button\b[^>]*data-date="([^"]+)"/g),
+      ].map(([, attributes, date]) => [
+        date,
+        attributes.match(/data-month-gap="(\w+)"/)?.[1],
+      ]),
+    );
+  }
+
+  it("splits a week that starts a month mid-week like puzzle pieces", () => {
+    // Monday 29 June to Sunday 12 July 2026; 1 July is a Wednesday.
+    const gaps = gapsFor("2026-06-29", 14);
+
+    expect(gaps["2026-06-29"]).toBe("end");
+    expect(gaps["2026-06-30"]).toBe("end");
+    for (const day of ["01", "02", "03", "04", "05"]) {
+      expect(gaps[`2026-07-${day}`]).toBe("start");
+    }
+    for (const day of ["06", "07", "08", "09", "10", "11", "12"]) {
+      expect(gaps[`2026-07-${day}`]).toBeUndefined();
+    }
+  });
+
+  it("puts the whole gap before a month that starts on a Monday", () => {
+    // Monday 25 May to Sunday 7 June 2026; 1 June is a Monday.
+    const gaps = gapsFor("2026-05-25", 14);
+
+    for (const day of ["25", "26", "27", "28", "29", "30", "31"]) {
+      expect(gaps[`2026-05-${day}`]).toBeUndefined();
+    }
+    for (const day of ["01", "02", "03", "04", "05", "06", "07"]) {
+      expect(gaps[`2026-06-${day}`]).toBe("start");
+    }
+  });
+});
+
 describe.each([
   { name: "Days", component: Days, data: placeholderDays(), rows: 7 },
   { name: "Hours", component: Hours, data: placeholderHours(), rows: 24 },
