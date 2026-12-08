@@ -1,6 +1,6 @@
 import type { Grouping, ViewMode } from "./general";
 
-export interface Route {
+interface Route {
   view: ViewMode;
   search: string;
   grouping: Grouping;

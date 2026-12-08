@@ -17,7 +17,7 @@ export type FlowTopic =
   | { kind: "site"; site: string }
   | { kind: "other" };
 
-export type Flow = {
+type Flow = {
   /** Stays the same while the flow grows: based on its earliest visit. */
   key: string;
   /** Newest first. */

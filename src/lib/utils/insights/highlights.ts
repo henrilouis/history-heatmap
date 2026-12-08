@@ -11,7 +11,7 @@ export type BusiestDay = {
   topSite?: SiteSummary & { visits: number };
 };
 
-export type Run = { length: number; start: number; end: number };
+type Run = { length: number; start: number; end: number };
 
 export type Streaks = {
   longest: Run;

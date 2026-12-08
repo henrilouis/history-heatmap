@@ -44,7 +44,7 @@ const ENGINES: Engine[] = [
   },
 ];
 
-export type SearchQuery = { engine: string; term: string };
+type SearchQuery = { engine: string; term: string };
 
 /** Reads the search term from a search engine results URL. */
 export function parseSearch(
@@ -68,7 +68,7 @@ export function parseSearch(
   return term ? { engine: engine.name, term } : undefined;
 }
 
-export type SearchTerm = {
+type SearchTerm = {
   term: string;
   count: number;
   /** The most visited results page, to search again. */
