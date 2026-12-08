@@ -1,7 +1,7 @@
 import type { VisitAggregate } from "./aggregate";
 import type { Rhythm } from "./rhythm";
 
-export type Trait = {
+type Trait = {
   name: string;
   /** Explains the trait with the share that earned it. */
   reason: string;

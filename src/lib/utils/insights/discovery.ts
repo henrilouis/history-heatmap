@@ -6,11 +6,11 @@ export type SiteSummary = {
   topUrl: string;
 };
 
-export type DeepDive = SiteSummary & { newPages: number };
+type DeepDive = SiteSummary & { newPages: number };
 
 export type Regular = SiteSummary & { days: number; visits: number };
 
-export type LoyaltyBucket = {
+type LoyaltyBucket = {
   label: string;
   /** Inclusive minimum of distinct days visited. */
   min: number;

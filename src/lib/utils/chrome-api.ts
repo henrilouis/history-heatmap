@@ -17,7 +17,7 @@ export type HistoryVisit = Pick<
 const VISIT_REQUEST_CONCURRENCY = 8;
 
 export type HistoryLoadProgress = { completed: number; total: number };
-export type HistoryLoadOptions = {
+type HistoryLoadOptions = {
   signal?: AbortSignal;
   onProgress?: (progress: HistoryLoadProgress) => void;
 };

@@ -15,7 +15,7 @@ import { buildPersonality } from "./personality";
 import { buildDailyVisits, buildRhythm } from "./rhythm";
 import { buildSearches } from "./searches";
 
-export type InsightOptions = {
+type InsightOptions = {
   /** Unfiltered history; its date range is the denominator for averages. */
   allVisits: HistoryVisit[];
   navigation: NavigationIndex;

@@ -5,7 +5,7 @@ const DEVICE_PERMISSIONS: chrome.permissions.Permissions = {
   permissions: ["sessions", "tabs"],
 };
 
-export type DeviceTab = {
+type DeviceTab = {
   /** Unique within the device list, for keyed rendering. */
   key: string;
   url: string;
